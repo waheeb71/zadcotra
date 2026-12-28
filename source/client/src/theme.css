@@ -786,12 +786,8 @@ body {
    text side behind the headline. The sloped bottom edge is an SVG
    wave drawn in code in the page background color. */
 .hero { background: rgb(var(--hero-side-rgb)); }
-.hero-media { width: 80%; }
-[dir="rtl"] .hero-media { left: 0; right: auto; }
-[dir="ltr"] .hero-media { right: 0; left: auto; }
-/* Keep the dish toward the side opposite the text. */
-[dir="rtl"] .hero-media img, [dir="rtl"] .hero-media video { object-position: 20% 45%; }
-[dir="ltr"] .hero-media img, [dir="ltr"] .hero-media video { object-position: 80% 45%; }
+.hero-media { width: 100%; left: 0; right: 0; }
+.hero-media img, .hero-media video { object-position: center 45%; }
 .hero-fade {
   pointer-events: none;
   background:
