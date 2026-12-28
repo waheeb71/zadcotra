@@ -796,48 +796,44 @@ body {
   pointer-events: none;
   background:
     linear-gradient(to bottom,
-      rgb(var(--hero-top-rgb) / 1) 0%,
-      rgb(var(--hero-top-rgb) / 0.92) 16%,
-      rgb(var(--hero-top-rgb) / 0.45) 32%,
-      rgb(var(--hero-top-rgb) / 0) 50%),
+      rgb(var(--hero-top-rgb) / 0.38) 0%,
+      rgb(var(--hero-top-rgb) / 0.14) 14%,
+      rgb(var(--hero-top-rgb) / 0) 26%),
     linear-gradient(to top,
-      rgb(var(--hero-side-rgb) / 0.45) 0%,
-      rgb(var(--hero-side-rgb) / 0) 30%);
+      rgb(var(--hero-side-rgb) / 0.25) 0%,
+      rgb(var(--hero-side-rgb) / 0) 20%);
 }
 [dir="rtl"] .hero-fade {
   background:
     linear-gradient(to bottom,
-      rgb(var(--hero-top-rgb) / 1) 0%,
-      rgb(var(--hero-top-rgb) / 0.92) 16%,
-      rgb(var(--hero-top-rgb) / 0.45) 32%,
-      rgb(var(--hero-top-rgb) / 0) 50%),
+      rgb(var(--hero-top-rgb) / 0.38) 0%,
+      rgb(var(--hero-top-rgb) / 0.14) 14%,
+      rgb(var(--hero-top-rgb) / 0) 26%),
     linear-gradient(to left,
-      rgb(var(--hero-side-rgb) / 0.97) 0%,
-      rgb(var(--hero-side-rgb) / 0.92) 36%,
-      rgb(var(--hero-side-rgb) / 0.58) 58%,
-      rgb(var(--hero-side-rgb) / 0.14) 78%,
-      rgb(var(--hero-side-rgb) / 0) 92%),
+      rgb(var(--hero-side-rgb) / 0.85) 0%,
+      rgb(var(--hero-side-rgb) / 0.48) 22%,
+      rgb(var(--hero-side-rgb) / 0.12) 42%,
+      rgb(var(--hero-side-rgb) / 0) 60%),
     linear-gradient(to top,
-      rgb(var(--hero-side-rgb) / 0.45) 0%,
-      rgb(var(--hero-side-rgb) / 0) 30%);
+      rgb(var(--hero-side-rgb) / 0.25) 0%,
+      rgb(var(--hero-side-rgb) / 0) 20%);
 }
 [dir="ltr"] .hero-fade {
   background:
     linear-gradient(to bottom,
-      rgb(var(--hero-top-rgb) / 1) 0%,
-      rgb(var(--hero-top-rgb) / 0.92) 16%,
-      rgb(var(--hero-top-rgb) / 0.45) 32%,
-      rgb(var(--hero-top-rgb) / 0) 50%),
+      rgb(var(--hero-top-rgb) / 0.38) 0%,
+      rgb(var(--hero-top-rgb) / 0.14) 14%,
+      rgb(var(--hero-top-rgb) / 0) 26%),
     linear-gradient(to right,
-      rgb(var(--hero-side-rgb) / 0.97) 0%,
-      rgb(var(--hero-side-rgb) / 0.92) 36%,
-      rgb(var(--hero-side-rgb) / 0.58) 58%,
-      rgb(var(--hero-side-rgb) / 0.14) 78%,
-      rgb(var(--hero-side-rgb) / 0) 92%),
+      rgb(var(--hero-side-rgb) / 0.85) 0%,
+      rgb(var(--hero-side-rgb) / 0.48) 22%,
+      rgb(var(--hero-side-rgb) / 0.12) 42%,
+      rgb(var(--hero-side-rgb) / 0) 60%),
     linear-gradient(to top,
-      rgb(var(--hero-side-rgb) / 0.45) 0%,
-      rgb(var(--hero-side-rgb) / 0) 30%);
+      rgb(var(--hero-side-rgb) / 0.25) 0%,
+      rgb(var(--hero-side-rgb) / 0) 20%);
 }
+.hero h1, .hero h1 + p { text-shadow: 0 1px 10px rgb(var(--hero-top-rgb) / 0.8); }
 .hero-headline { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4); }
 /* The drawn slope rises toward the text side in both directions. */
 [dir="ltr"] .hero-wave { transform: scaleX(-1); }
