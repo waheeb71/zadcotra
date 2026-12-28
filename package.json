@@ -1,0 +1,20 @@
+{
+  "description": "موقع فوال زاد سقطرى — المنيو والطلب عبر واتساب مع لوحة تحكم",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "server.js",
+  "name": "zad-socotra-website",
+  "private": true,
+  "scripts": {
+    "check": "node --check server.js && node --check src/worker.js",
+    "start": "node server.js",
+    "cf:build": "node scripts/build-cf.mjs",
+    "cf:dev": "node scripts/build-cf.mjs && wrangler dev",
+    "cf:deploy": "node scripts/build-cf.mjs && wrangler deploy"
+  },
+  "version": "1.3.0",
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

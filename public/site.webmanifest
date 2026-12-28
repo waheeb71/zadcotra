@@ -1,0 +1,19 @@
+{
+  "name": "فوال زاد سقطرى",
+  "short_name": "زاد سقطرى",
+  "description": "مطعم يمني في الخبر — المنيو والطلب عبر واتساب",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fdf4e3",
+  "theme_color": "#0d2916",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,843 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+}
+
+/* Palette: the owner's cream / green / gold set, applied selectively —
+   only the shades the site actually needs (cream, cream-3, card, white,
+   green-950/900/800/700/600, ink, ink-soft, gold, gold-deep, gold-soft),
+   mapped onto the semantic tokens below. A few tuned derivatives stay
+   where the raw palette cannot carry text: the readable gold for small
+   text/icons in light mode (raw gold on cream is ~1.8:1) and the light
+   border step. Semantic colors (WhatsApp, error, delete, open/closed)
+   keep their own hues. The visitor picks the mode; first visit opens
+   light. data-theme is set on <html> by the app. */
+:root {
+  color-scheme: dark;
+  --bg: #0d2916; /* green-950 */
+  --surface: #133b1c; /* green-900 */
+  --surface-alt: #184820; /* green-800 */
+  --text: #fffdf8; /* white */
+  --dim: #f5e0b3; /* gold-soft */
+  --border: #2a6e38; /* green-600 */
+  --accent: #fbc849; /* gold */
+  --accent-deep: #0d2916; /* green-950 */
+  --on-accent: #163f1e; /* ink */
+  --accent-soft: rgba(251, 200, 73, 0.18);
+  --accent-shadow: rgba(251, 200, 73, 0.35);
+  --gold: #fbc849; /* gold */
+  --gold-bright: #fbc849; /* gold */
+  --on-gold: #163f1e; /* ink */
+  --clay: #ffb59d;
+  --radius: 24px;
+  --glass-bg: rgba(19, 59, 28, 0.88); /* green-900 */
+  --glass-bg-strong: rgba(13, 41, 22, 0.97); /* green-950 */
+  /* Sticky category bar: genuinely translucent frosted glass, so
+     the products scrolling behind it stay visible; the label halo
+     keeps category names readable over whatever passes behind. */
+  --category-bar-bg: rgba(13, 41, 22, 0.42); /* green-950 */
+  --category-label-shadow: 0 1px 10px rgba(13, 41, 22, 0.95), 0 0 3px rgba(13, 41, 22, 0.9);
+  /* Mobile bottom tabs: near-solid glass at rest, more translucent
+     when compacted by scrolling down so products show through. */
+  --bottom-nav-bg: rgba(19, 59, 28, 0.94); /* green-900 */
+  --bottom-nav-bg-compact: rgba(13, 41, 22, 0.55); /* green-950 */
+  --glass-border: rgba(255, 253, 248, 0.3); /* white */
+  --glass-highlight: rgba(255, 253, 248, 0.12); /* white */
+  --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --error-bg: #571f14;
+  --error-text: #ffd2c2;
+  --ok-bg: #184820; /* green-800 */
+  --ok-text: #b9f0c6;
+  --closed-bg: #571f14;
+  --closed-text: #ffd2c2;
+  --search-bg: #184820; /* green-800 */
+  --search-text: #fffdf8; /* white */
+  /* Sugary cream back cards behind the coverflow fronts, logo in
+     the centre: the same cream in the dark mode, a shade deeper so
+     it reads as a card back on the deep-green ground without
+     glowing, never black. */
+  --coverflow-back-bg: linear-gradient(160deg, #f7e8d0 0%, #eed9ae 58%, #e6cf9e 100%); /* cream-3 → gold-soft */
+  --coverflow-back-border: rgba(238, 176, 46, 0.65); /* gold-deep */
+  --coverflow-back-frame: rgba(124, 82, 5, 0.4);
+  --coverflow-back-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+  /* Hero: full-bleed photo fading under a top wash and a deep-green
+     side gradient (RGB triplets so the fade can step the alpha). */
+  --hero-top-rgb: 13 41 22; /* green-950 */
+  --hero-side-rgb: 13 41 22; /* green-950 */
+  --hero-name-ink: #fffdf8; /* white */
+  --hero-name-sub: #f5e0b3; /* gold-soft */
+  --hero-ink: #fffdf8; /* white */
+  --hero-sub: #f5e0b3; /* gold-soft */
+  --ambient:
+    radial-gradient(560px 380px at 85% -60px, rgba(251, 200, 73, 0.1), transparent 65%),
+    radial-gradient(620px 420px at -10% 22%, rgba(238, 176, 46, 0.06), transparent 65%),
+    radial-gradient(700px 500px at 110% 62%, rgba(42, 110, 56, 0.18), transparent 65%);
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fdf4e3; /* cream */
+  --surface: #fffaf4; /* card */
+  --surface-alt: #f7e8d0; /* cream-3 */
+  --text: #163f1e; /* ink */
+  --dim: #53695b; /* ink-soft */
+  --border: #bfa06f;
+  --accent: #1e5b2c; /* green-700 */
+  --accent-deep: #133b1c; /* green-900 */
+  --on-accent: #fffdf8; /* white */
+  --accent-soft: rgba(30, 91, 44, 0.12); /* green-700 */
+  --accent-shadow: rgba(19, 59, 28, 0.35); /* green-900 */
+  /* Readable gold for small text/icons; raw gold stays on filled
+     buttons via --gold-bright, where ink text sits on it. */
+  --gold: #7c5205;
+  --gold-bright: #fbc849; /* gold */
+  --on-gold: #163f1e; /* ink */
+  --clay: #9a4a12;
+  --glass-bg: rgba(255, 250, 244, 0.9); /* card */
+  --glass-bg-strong: rgba(255, 253, 248, 0.97); /* white */
+  --category-bar-bg: rgba(255, 250, 244, 0.45); /* card */
+  --category-label-shadow: 0 1px 10px rgba(253, 244, 227, 0.95), 0 0 3px rgba(253, 244, 227, 0.9); /* cream */
+  --bottom-nav-bg: rgba(255, 250, 244, 0.94); /* card */
+  --bottom-nav-bg-compact: rgba(255, 250, 244, 0.55); /* card */
+  --glass-border: rgba(22, 63, 30, 0.26); /* ink */
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 12px 30px rgba(19, 59, 28, 0.18); /* green-900 */
+  --error-bg: #fbe0d8;
+  --error-text: #8f1d12;
+  --ok-bg: #d9f0de;
+  --ok-text: #0e4d24;
+  --closed-bg: #fbe0d8;
+  --closed-text: #8f1d12;
+  --search-bg: #fffdf8; /* white */
+  --search-text: #163f1e; /* ink */
+  /* Sugary cream back cards: a step deeper than the cream page and
+     the card-white fronts, so the back reads in the near gaps
+     between coverflow cards without extending past them. */
+  --coverflow-back-bg: linear-gradient(160deg, #fcf0d6 0%, #f7e8d0 55%, #f5e0b3 100%); /* gold-pale → cream-3 → gold-soft */
+  --coverflow-back-border: rgba(217, 164, 65, 0.75);
+  --coverflow-back-frame: rgba(124, 82, 5, 0.35);
+  --coverflow-back-shadow: 0 10px 22px rgba(19, 59, 28, 0.16); /* green-900 */
+  /* Light hero like the reference: cream wash from the top (dark-green
+     name over it), deep-green gradient from the text side (cream
+     headline over it), dish clear on the opposite side. */
+  --hero-top-rgb: 253 244 227; /* cream */
+  --hero-side-rgb: 13 41 22; /* green-950 */
+  --hero-name-ink: #163f1e; /* ink */
+  --hero-name-sub: #8a5f08;
+  --hero-ink: #fffdf8; /* white */
+  --hero-sub: #f5e0b3; /* gold-soft */
+  --ambient:
+    radial-gradient(560px 380px at 85% -60px, rgba(251, 200, 73, 0.18), transparent 65%),
+    radial-gradient(620px 420px at -10% 22%, rgba(238, 176, 46, 0.14), transparent 65%),
+    radial-gradient(700px 500px at 110% 62%, rgba(42, 110, 56, 0.1), transparent 65%);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Ambient color washes behind the frosted glass (fixed, non-interactive). */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--ambient);
+  pointer-events: none;
+}
+
+/* Per-language typefaces. */
+[lang="bn"] body, body [lang="bn"] { font-family: "Noto Sans Bengali", "IBM Plex Sans Arabic", system-ui, sans-serif; }
+[lang="hi"] body, body [lang="hi"] { font-family: "Noto Sans Devanagari", "IBM Plex Sans Arabic", system-ui, sans-serif; }
+[lang="ur"] body, body [lang="ur"] {
+  font-family: "Noto Nastaliq Urdu", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  line-height: 1.9;
+}
+[lang="en"] body { font-family: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif; }
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.riyal-symbol {
+  display: inline-block;
+  width: 0.82em;
+  height: 0.92em;
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  vertical-align: -0.08em;
+  flex: none;
+}
+
+.pattern-band {
+  background-image: repeating-linear-gradient(45deg, rgba(238,176,46,.45) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(-45deg, rgba(238,176,46,.45) 0 2px, transparent 2px 14px);
+}
+
+/* ---- Frosted glass ---- */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+}
+.glass-strong {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+}
+
+/* Sticky category bar: transparent frosted glass — what scrolls
+   behind it shows through, blurred — in both modes. */
+.category-bar {
+  background: var(--category-bar-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 28px rgba(13, 41, 22, 0.18), inset 0 1px 0 var(--glass-highlight);
+  /* Swiping the bar sideways stays inside the bar: no scroll
+     chaining into the page (or the browser's back gesture) at
+     either end, so moving between categories never rebounds
+     the page. Vertical swipes still scroll the page. */
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 1rem;
+}
+.category-bar .category-label {
+  text-shadow: var(--category-label-shadow);
+}
+
+/* Interactive product card: lifts, glows and shines on hover/touch. */
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(1.45);
+  backdrop-filter: blur(14px) saturate(1.45);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  will-change: transform;
+}
+.glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 48%, transparent 62%);
+  transform: translateX(-130%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+[dir="rtl"] .glass-card::after { transform: translateX(130%); }
+.glass-card:hover, .glass-card:focus-within {
+  transform: translateY(-5px) scale(1.012);
+  border-color: var(--gold);
+  box-shadow: 0 20px 42px rgba(19, 59, 28, 0.28), 0 0 0 1px var(--accent-soft), inset 0 1px 0 var(--glass-highlight);
+}
+.glass-card:hover::after, .glass-card:focus-within::after { transform: translateX(130%); }
+[dir="rtl"] .glass-card:hover::after, [dir="rtl"] .glass-card:focus-within::after { transform: translateX(-130%); }
+.glass-card:active { transform: translateY(-2px) scale(0.992); }
+
+/* Pop when an item is added to the cart. */
+@keyframes card-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+.card-pop { animation: card-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes cart-bounce {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-6px) scale(1.03); }
+  100% { transform: translateY(0) scale(1); }
+}
+.cart-bounce { animation: cart-bounce 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pop-in { animation: pop-in 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in { animation: fade-in 0.25s ease; }
+
+/* ---- «الأكثر طلبًا» continuous marquee ----
+   The track holds the list twice and slides rightward (cards enter from
+   the left, exit at the right) in a seamless loop. The offset is driven
+   from JS (PopularMarquee) so the visitor can also drag/swipe the strip;
+   hovering, keyboard focus inside, or the click-toggle pauses it, and
+   after a drag the automatic motion resumes from the new position. */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  /* Horizontal drags scrub the strip; vertical swipes still scroll the page. */
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.marquee-dragging { cursor: grabbing; }
+.marquee img { -webkit-user-drag: none; }
+/* No hover lift/shine fighting the hand while dragging. */
+.marquee-dragging .glass-card:hover,
+.marquee-dragging .glass-card:focus-within { transform: none; }
+.marquee-dragging .glass-card::after { display: none; }
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* ---- Circular 3D coverflow (per-category display) ----
+   Cards are positioned by JS transforms only (translate/rotateY/scale
+   + opacity) so dragging stays at 60fps; the stage supplies the
+   perspective. Horizontal drags rotate the ring, vertical swipes
+   still scroll the page. Solid card background (no backdrop blur)
+   keeps the tilted side cards cheap to paint on phones. */
+.coverflow {
+  perspective: 1000px;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.coverflow-dragging { cursor: grabbing; }
+.coverflow img { -webkit-user-drag: none; }
+/* The sugary cream back of a coverflow card, official circular
+   logo in its centre: sized smaller than a front card and
+   positioned by JS half a step behind the fronts, deeper in the
+   ring, so only a limited part shows in the near gaps between
+   them — never a slab extending along the sides. Decorative and
+   pointer-transparent — taps, drags, and add-to-cart pass
+   straight through. */
+.coverflow-back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 1.4rem;
+  border: 1.5px solid var(--coverflow-back-border);
+  background: var(--coverflow-back-bg);
+  box-shadow: var(--coverflow-back-shadow);
+  pointer-events: none;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+/* Inset double frame, like the back of a printed card. */
+.coverflow-back-frame {
+  position: absolute;
+  inset: 8px;
+  border: 1.5px solid var(--coverflow-back-frame);
+  border-radius: 1.05rem;
+  pointer-events: none;
+}
+.coverflow-back-logo {
+  width: 52%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  object-fit: cover;
+  background: #fffdf8; /* white */
+  box-shadow:
+    0 0 0 3px var(--gold-bright),
+    0 0 0 5px var(--coverflow-back-frame),
+    0 10px 24px rgba(19, 59, 28, 0.25);
+}
+/* Short gold rules above and below the logo, inside the frame. */
+.coverflow-back-rule {
+  width: 34%;
+  height: 3px;
+  border-radius: 9999px;
+  background: var(--gold-bright);
+  opacity: 0.85;
+}
+.coverflow-card {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.coverflow .glass-card {
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.coverflow .glass-card:hover,
+.coverflow .glass-card:focus-within,
+.coverflow .glass-card:active { transform: none; }
+.coverflow .glass-card::after { display: none; }
+
+/* Visible keyboard focus everywhere (pre-publish accessibility). */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---- Shared admin/customer controls (same language as the storefront) ---- */
+.btn-accent {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 10px 26px var(--accent-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.btn-accent:hover:not(:disabled) { transform: translateY(-1px) scale(1.015); box-shadow: 0 14px 32px var(--accent-shadow); }
+.btn-accent:active:not(:disabled) { transform: scale(0.98); }
+.btn-accent:disabled { opacity: 0.55; box-shadow: none; }
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 9999px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.icon-btn:hover { transform: translateY(-2px); border-color: var(--gold); color: var(--accent); }
+.icon-btn:active { transform: scale(0.94); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  padding: 0.125rem 0.55rem;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  background: var(--surface-alt);
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-accent, .icon-btn { transition: none; }
+  .btn-accent:hover:not(:disabled), .icon-btn:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .glass-card, .glass-card::after { transition: none; }
+  .glass-card:hover, .glass-card:focus-within, .glass-card:active { transform: none; }
+  .card-pop, .cart-bounce, .pop-in, .fade-in { animation: none; }
+  /* No auto-motion (JS checks the same preference); the visitor can
+     still drag the strip by hand, so both copies stay for the wrap. */
+}
+
+/* ---- Fixed menu button (bottom-right) and cart (bottom-left) ----
+   The menu button sits fixed at the bottom-right on phones, above
+   the bottom tabs and opposite the cart, per the owner's request —
+   at the top it crowded the sticky meal-category buttons. At the
+   top of the page it is a solid accent disc; once the visitor
+   scrolls down over the product
+   sections it turns frosted glass — translucent with a backdrop
+   blur — so the sections passing behind it stay visible instead of
+   being hidden. The cart stays fixed at the bottom-left and renders
+   only when products are added; on wide LTR screens the pinned
+   sidebar occupies the left edge, so the cart shifts to the
+   bottom-left of the content instead of covering the sidebar. */
+.menu-fab {
+  right: 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 12px 32px var(--accent-shadow), inset 0 0 0 1px rgba(251, 200, 73, 0.55);
+  transition: transform 0.15s ease, background-color 0.35s ease, color 0.35s ease,
+    box-shadow 0.35s ease, -webkit-backdrop-filter 0.35s ease, backdrop-filter 0.35s ease;
+}
+.menu-fab-glass {
+  background: rgba(255, 250, 244, 0.42); /* card, translucent */
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  color: var(--text);
+  box-shadow: 0 10px 28px rgba(19, 59, 28, 0.22), inset 0 0 0 1px var(--glass-border),
+    inset 0 1px 0 var(--glass-highlight);
+}
+:root:not([data-theme="light"]) .menu-fab-glass {
+  background: rgba(19, 59, 28, 0.38); /* green-900, translucent */
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 0 0 1px var(--glass-border),
+    inset 0 1px 0 var(--glass-highlight);
+}
+.floating-cart { left: 1rem; }
+@media (min-width: 1024px) {
+  [dir="ltr"] .floating-cart { left: calc(290px + 1rem); }
+}
+
+/* ---- Side menu (replaces the old bottom tabs) ---- */
+.sidebar {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 50;
+  width: min(300px, 86vw);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+[dir="rtl"] .sidebar-closed { transform: translateX(105%); }
+[dir="ltr"] .sidebar-closed { transform: translateX(-105%); }
+@media (max-width: 1023.5px) {
+  .sidebar { animation: sidebar-in 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+  .sidebar-closed { visibility: hidden; transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.32s; }
+}
+@keyframes sidebar-in {
+  from { transform: translateX(105%); }
+  to { transform: translateX(0); }
+}
+[dir="ltr"] .sidebar { animation-name: sidebar-in-ltr; }
+@keyframes sidebar-in-ltr {
+  from { transform: translateX(-105%); }
+  to { transform: translateX(0); }
+}
+@media (min-width: 1024px) {
+  .sidebar, [dir="ltr"] .sidebar { animation: none; }
+}
+@media (min-width: 1024px) {
+  .sidebar { width: 290px; }
+  [dir="rtl"] .sidebar-closed, [dir="ltr"] .sidebar-closed { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, [dir="ltr"] .sidebar { transition: none; animation: none; }
+}
+
+/* ---- Mobile bottom tabs (الرئيسية / الأصناف / من نحن / اتصل بنا) ----
+   A floating glass bar pinned to the bottom on phones. The accent
+   pill slides under the selected tab with a spring overshoot; the
+   tapped icon pops and a ripple spreads from it. Scrolling down
+   compacts the bar — labels fold away, it shrinks a touch and the
+   glass turns more translucent so the products behind it show
+   through — scrolling up expands it again. A gold hairline along
+   its top fills with page-scroll progress (transform set from JS).
+   It slides out of the way while the side menu or cart is open. */
+.bottom-nav {
+  padding: 6px;
+  border-radius: 1.75rem;
+  background: var(--bottom-nav-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 16px 40px rgba(13, 41, 22, 0.3), inset 0 1px 0 var(--glass-highlight);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease,
+    background-color 0.4s ease;
+}
+.bottom-nav-compact {
+  background: var(--bottom-nav-bg-compact);
+  transform: translateY(4px) scale(0.965);
+}
+.bottom-nav-hidden {
+  transform: translateY(160%);
+  opacity: 0;
+  pointer-events: none;
+}
+.bottom-nav-progress {
+  position: absolute;
+  top: -1px;
+  inset-inline: 1.75rem;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--gold-bright), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+[dir="rtl"] .bottom-nav-progress {
+  transform-origin: right center;
+  background: linear-gradient(270deg, var(--gold-bright), var(--gold));
+}
+/* The sliding selection pill: one tab wide, moved by translateX in
+   whole-tab steps (sign flipped in RTL from the markup). */
+.bottom-nav-indicator {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  inset-inline-start: 6px;
+  width: calc((100% - 12px) / 4);
+  border-radius: 1.35rem;
+  background: var(--accent);
+  box-shadow: 0 10px 24px var(--accent-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.55s cubic-bezier(0.34, 1.35, 0.4, 1);
+  pointer-events: none;
+}
+.bottom-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 2px 6px;
+  border-radius: 1.35rem;
+  overflow: hidden;
+  color: var(--dim);
+  font-weight: 700;
+  transition: color 0.3s ease, padding 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.bottom-tab:active { transform: scale(0.94); }
+.bottom-tab-active { color: var(--on-accent); }
+.bottom-tab-icon {
+  display: flex;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bottom-tab-active .bottom-tab-icon {
+  transform: translateY(-1px) scale(1.12);
+  animation: bottom-tab-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes bottom-tab-pop {
+  0% { transform: translateY(2px) scale(0.8); }
+  55% { transform: translateY(-4px) scale(1.28); }
+  100% { transform: translateY(-1px) scale(1.12); }
+}
+.bottom-tab-label {
+  font-size: 11.5px;
+  line-height: 15px;
+  height: 15px;
+  white-space: nowrap;
+  transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bottom-tab-ripple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 9999px;
+  background: var(--on-accent);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: bottom-tab-ripple 0.55s ease-out forwards;
+}
+@keyframes bottom-tab-ripple {
+  from { transform: scale(0.25); opacity: 0.35; }
+  to { transform: scale(2.3); opacity: 0; }
+}
+/* Compact while scrolling down: labels fold away and the bar takes
+   less room; the active icon stays enlarged so the current page is
+   still obvious at a glance. */
+.bottom-nav-compact .bottom-tab { padding-top: 5px; padding-bottom: 5px; }
+.bottom-nav-compact .bottom-tab-label {
+  height: 0;
+  opacity: 0;
+  transform: translateY(5px) scale(0.85);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav, .bottom-nav-indicator, .bottom-tab, .bottom-tab-icon,
+  .bottom-tab-label { transition: none; }
+  .bottom-tab-active .bottom-tab-icon, .bottom-tab-ripple { animation: none; }
+  .bottom-tab-ripple { display: none; }
+}
+
+/* ---- «من نحن» scroll life ----
+   Sections and cards rise in as they enter the viewport (Reveal in
+   App.tsx adds .reveal-in once, via IntersectionObserver — elements
+   never hide again, so scrolling back up cannot rebound). Side
+   variants slide in from the inline-start / inline-end edge, the
+   gold rule under a heading grows, the logo floats gently inside a
+   pulsing gold ring, and a sticky glass section bar tracks the
+   section being read with a gold progress hairline. All of it is
+   transform/opacity only, so it stays smooth on phones. */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px) scale(0.985);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+[dir="rtl"] .reveal-start { transform: translateX(30px) translateY(10px); }
+[dir="ltr"] .reveal-start { transform: translateX(-30px) translateY(10px); }
+[dir="rtl"] .reveal-end { transform: translateX(-30px) translateY(10px); }
+[dir="ltr"] .reveal-end { transform: translateX(30px) translateY(10px); }
+.reveal-in { opacity: 1; transform: none; }
+/* Gold rule under an about heading, grows once the heading lands. */
+.about-line {
+  display: block;
+  height: 4px;
+  width: 52px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--gold-bright), var(--gold));
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+[dir="ltr"] .about-line {
+  transform-origin: left center;
+  background: linear-gradient(270deg, var(--gold-bright), var(--gold));
+}
+.reveal-in .about-line { transform: scaleX(1); }
+/* Floating logo with a soft pulsing gold ring behind it. */
+.about-logo { animation: about-logo-float 5s ease-in-out infinite; }
+@keyframes about-logo-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1.5deg); }
+}
+.about-logo-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid var(--gold-bright);
+  opacity: 0;
+  pointer-events: none;
+  animation: about-logo-ring 3.2s ease-out infinite;
+}
+@keyframes about-logo-ring {
+  0% { transform: scale(0.92); opacity: 0.55; }
+  70% { transform: scale(1.16); opacity: 0; }
+  100% { transform: scale(1.16); opacity: 0; }
+}
+/* Sticky section bar on «من نحن»: frosted glass like the category
+   bar, sideways swipes contained so they never rebound the page. */
+.about-nav {
+  background: var(--category-bar-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 28px rgba(13, 41, 22, 0.18), inset 0 1px 0 var(--glass-highlight);
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 1rem;
+}
+.about-chip {
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.4, 1),
+    background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.about-chip:active { transform: scale(0.94); }
+.about-chip-active {
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: scale(1.06);
+  box-shadow: 0 8px 20px var(--accent-shadow);
+}
+.about-progress {
+  position: absolute;
+  bottom: -3px;
+  inset-inline: 1.75rem;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--gold-bright), var(--gold));
+  transform: scaleX(0);
+  transform-origin: right center;
+  pointer-events: none;
+}
+[dir="ltr"] .about-progress {
+  transform-origin: left center;
+  background: linear-gradient(270deg, var(--gold-bright), var(--gold));
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, [dir="rtl"] .reveal-start, [dir="ltr"] .reveal-start,
+  [dir="rtl"] .reveal-end, [dir="ltr"] .reveal-end {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .about-line { transform: scaleX(1); transition: none; }
+  .about-logo, .about-logo-ring { animation: none; }
+  .about-logo-ring { display: none; }
+  .about-chip { transition: none; }
+  .about-chip-active { transform: none; }
+}
+
+/* ---- Hero (home) ----
+   The dish photo/video is the background (cover), shrunk by 20% from
+   the text side at the owner's request: it runs from the far edge to
+   80% of the hero width (from the far left in Arabic), and the
+   remaining 20% on the text side (the right in Arabic) is the
+   deep-green gradient zone, so the darkness no longer hides most of
+   the picture. It fades out under layered gradients: a wash from the
+   top behind the name and logo, and the deep-green gradient from the
+   text side behind the headline. The sloped bottom edge is an SVG
+   wave drawn in code in the page background color. */
+.hero { background: rgb(var(--hero-side-rgb)); }
+.hero-media { width: 80%; }
+[dir="rtl"] .hero-media { left: 0; right: auto; }
+[dir="ltr"] .hero-media { right: 0; left: auto; }
+/* Keep the dish toward the side opposite the text. */
+[dir="rtl"] .hero-media img, [dir="rtl"] .hero-media video { object-position: 20% 45%; }
+[dir="ltr"] .hero-media img, [dir="ltr"] .hero-media video { object-position: 80% 45%; }
+.hero-fade {
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom,
+      rgb(var(--hero-top-rgb) / 1) 0%,
+      rgb(var(--hero-top-rgb) / 0.92) 16%,
+      rgb(var(--hero-top-rgb) / 0.45) 32%,
+      rgb(var(--hero-top-rgb) / 0) 50%),
+    linear-gradient(to top,
+      rgb(var(--hero-side-rgb) / 0.45) 0%,
+      rgb(var(--hero-side-rgb) / 0) 30%);
+}
+[dir="rtl"] .hero-fade {
+  background:
+    linear-gradient(to bottom,
+      rgb(var(--hero-top-rgb) / 1) 0%,
+      rgb(var(--hero-top-rgb) / 0.92) 16%,
+      rgb(var(--hero-top-rgb) / 0.45) 32%,
+      rgb(var(--hero-top-rgb) / 0) 50%),
+    linear-gradient(to left,
+      rgb(var(--hero-side-rgb) / 0.97) 0%,
+      rgb(var(--hero-side-rgb) / 0.92) 36%,
+      rgb(var(--hero-side-rgb) / 0.58) 58%,
+      rgb(var(--hero-side-rgb) / 0.14) 78%,
+      rgb(var(--hero-side-rgb) / 0) 92%),
+    linear-gradient(to top,
+      rgb(var(--hero-side-rgb) / 0.45) 0%,
+      rgb(var(--hero-side-rgb) / 0) 30%);
+}
+[dir="ltr"] .hero-fade {
+  background:
+    linear-gradient(to bottom,
+      rgb(var(--hero-top-rgb) / 1) 0%,
+      rgb(var(--hero-top-rgb) / 0.92) 16%,
+      rgb(var(--hero-top-rgb) / 0.45) 32%,
+      rgb(var(--hero-top-rgb) / 0) 50%),
+    linear-gradient(to right,
+      rgb(var(--hero-side-rgb) / 0.97) 0%,
+      rgb(var(--hero-side-rgb) / 0.92) 36%,
+      rgb(var(--hero-side-rgb) / 0.58) 58%,
+      rgb(var(--hero-side-rgb) / 0.14) 78%,
+      rgb(var(--hero-side-rgb) / 0) 92%),
+    linear-gradient(to top,
+      rgb(var(--hero-side-rgb) / 0.45) 0%,
+      rgb(var(--hero-side-rgb) / 0) 30%);
+}
+.hero-headline { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.4); }
+/* The drawn slope rises toward the text side in both directions. */
+[dir="ltr"] .hero-wave { transform: scaleX(-1); }
