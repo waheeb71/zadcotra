@@ -686,7 +686,9 @@ body {
 [dir="ltr"] .reveal-start { transform: translateX(-30px) translateY(10px); }
 [dir="rtl"] .reveal-end { transform: translateX(-30px) translateY(10px); }
 [dir="ltr"] .reveal-end { transform: translateX(30px) translateY(10px); }
-.reveal-in { opacity: 1; transform: none; }
+.reveal.reveal-in,
+[dir="rtl"] .reveal.reveal-in,
+[dir="ltr"] .reveal.reveal-in { opacity: 1; transform: none; }
 /* Gold rule under an about heading, grows once the heading lands. */
 .about-line {
   display: block;
