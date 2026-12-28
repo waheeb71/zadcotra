@@ -27,10 +27,10 @@ export const PRODUCT_BG: Record<
   { background: string; inset: boolean; tint: string | null; placeholderInk: string }
 > = {
   current: {
-    background: "radial-gradient(120% 120% at 50% 42%, #1e5b2c 0%, #133b1c 55%, #0d2916 100%)",
+    background: "radial-gradient(120% 120% at 50% 42%, #fdf6e7 0%, #f7e8d0 55%, #efe0c2 100%)",
     inset: false,
     tint: null,
-    placeholderInk: "#fffdf8",
+    placeholderInk: "#163f1e",
   },
   deep: {
     background: "radial-gradient(120% 120% at 50% 42%, #175c33 0%, #0c4527 55%, #06331c 100%)",

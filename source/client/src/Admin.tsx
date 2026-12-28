@@ -1722,7 +1722,7 @@ function SettingsTab({ token, data, onPreviewItems, onToken }: { token: string; 
           <div className="grid grid-cols-3 gap-2" role="group" aria-label="لون خلفية صور المنتجات">
             {(
               [
-                ["current", "الحالي", "الأخضر الحالي كما هو الآن"],
+                ["current", "الحالي", "السكري الدافئ (الافتراضي الحالي)"],
                 ["deep", "أخضر داكن عميق", "مثل خلفية صورة الشعار"],
                 ["olive", "زيتوني دافئ", "أفتح ودافئ، مستوحى من صور الطبق والشاي"],
               ] as [ProductBg, string, string][]
