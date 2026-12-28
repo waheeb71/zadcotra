@@ -1569,15 +1569,7 @@ export function App() {
               {headerControls}
             </div>
           </div>
-          {/* Name + logo across the top, over the top fade, like the
-              reference. */}
-          <div className="mx-auto flex max-w-5xl items-center justify-center gap-3 px-4 pt-1 text-center">
-            <img src={logoUrl} alt={fmt(t.logoAlt, { name: restaurantName })} width={56} height={56} className="h-12 w-12 flex-none rounded-full bg-[#fffdf8] object-cover ring-[3px] ring-[var(--gold-bright)] sm:h-14 sm:w-14" />
-            <div className="min-w-0">
-              <h1 className="text-xl font-bold leading-tight text-[var(--hero-name-ink)] sm:text-3xl">{restaurantName}</h1>
-              <p className="text-[11px] font-semibold text-[var(--hero-name-sub)] sm:text-xs">{settingsText(s.tagline, lang)}</p>
-            </div>
-          </div>
+          <h1 className="sr-only">{restaurantName}</h1>
           {/* Headline over the side gradient; the dish shows through on
               the opposite side. Bottom padding clears the code-drawn
               slope so nothing sits under it. */}
@@ -1586,19 +1578,14 @@ export function App() {
               <p className="hero-headline text-[27px] font-bold leading-snug text-[var(--hero-ink)] sm:text-5xl sm:leading-tight">
                 {settingsText(s.heroTitle, lang)}
               </p>
-              <svg className="mt-1 h-3 w-28 text-[var(--gold-bright)] sm:w-40" viewBox="0 0 160 14" fill="none" aria-hidden="true">
-                <path d="M4 10 C 48 2, 112 2, 156 8" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-              </svg>
+              {settingsText(s.heroTitle, lang) ? (
+                <svg className="mt-1 h-3 w-28 text-[var(--gold-bright)] sm:w-40" viewBox="0 0 160 14" fill="none" aria-hidden="true">
+                  <path d="M4 10 C 48 2, 112 2, 156 8" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+              ) : null}
               <p className="hero-headline mt-2 text-[13px] leading-relaxed text-[var(--hero-sub)] sm:text-lg">
                 {settingsText(s.heroSubtitle, lang)}
               </p>
-              <button
-                type="button"
-                onClick={() => goPage("items")}
-                className="mt-4 flex items-center gap-2 rounded-full bg-[var(--gold-bright)] px-6 py-3 text-sm font-bold text-[var(--on-gold)] shadow-[0_10px_24px_rgba(238,176,46,.45)] transition-transform duration-150 hover:-translate-y-0.5 active:scale-95 sm:mt-6 sm:px-8 sm:py-3.5 sm:text-base"
-              >
-                <ShoppingBasket size={18} /> {t.orderNow}
-              </button>
             </div>
           </div>
         </div>

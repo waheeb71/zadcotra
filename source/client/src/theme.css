@@ -785,7 +785,8 @@ body {
    top behind the name and logo, and the deep-green gradient from the
    text side behind the headline. The sloped bottom edge is an SVG
    wave drawn in code in the page background color. */
-.hero { background: rgb(var(--hero-side-rgb)); }
+.hero { background: rgb(var(--hero-side-rgb)); min-height: 310px; }
+@media (min-width: 640px) { .hero { min-height: 400px; } }
 .hero-media { width: 100%; left: 0; right: 0; }
 .hero-media img, .hero-media video { object-position: center 45%; }
 .hero-fade {
