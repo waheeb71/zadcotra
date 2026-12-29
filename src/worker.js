@@ -928,7 +928,7 @@ async function readJsonBody(request) {
 }
 
 async function serveIndex(request, env, url) {
-  const assetRes = await env.ASSETS.fetch(new Request(new URL("/", url.origin), { method: "GET" }));
+  const assetRes = await env.ASSETS.fetch(new Request(new URL("/index.html", url.origin), { method: "GET" }));
   if (!assetRes.ok) {
     return jsonResponse(500, { error: "ملف الواجهة غير موجود." });
   }
